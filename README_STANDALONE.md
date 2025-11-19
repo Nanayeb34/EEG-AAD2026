@@ -1,6 +1,6 @@
 # EEG-AAD Standalone Training Pipeline
 
-This repository contains standalone scripts to download data, extract features, and train models for the EEG-AAD Challenge (Task 1 and Task 2). These scripts are designed to run on a local machine or a GPU cluster, replacing the previous Modal-based infrastructure.
+This repository contains standalone scripts to download data, extract features, and train models for the EEG-AAD Challenge (Task 1 and Task 2). These scripts are designed to run on a local machine or a GPU cluster.
 
 ## Prerequisites
 
@@ -10,8 +10,7 @@ This repository contains standalone scripts to download data, extract features, 
 
 ## Installation
 
-1. Clone the repository (if you haven't already).
-2. Install the required dependencies:
+1. Install the required dependencies:
 
 ```bash
 pip install -r requirements.txt
