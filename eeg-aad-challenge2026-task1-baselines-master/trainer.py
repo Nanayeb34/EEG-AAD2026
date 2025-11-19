@@ -58,7 +58,7 @@ class StepwiseLR_GRL:
         self.iter_num += 1
 
 class Trynetwork():
-    def __init__(self, model, train_loader, valid_loader, test_loader, batch_size, lr, weight_decay):
+    def __init__(self, model, train_loader, valid_loader, test_loader, batch_size, lr, weight_decay, lr_decayrate, max_iter):
         self.model = model
         self.datasets = OrderedDict((("train", train_loader), ("valid", valid_loader), ("test", test_loader)))
         if valid_loader is None:
@@ -72,7 +72,7 @@ class Trynetwork():
         
         self.optimizer = torch.optim.AdamW(params=self.model.parameters(), lr=self.lr,weight_decay=self.weight_decay)
         self.scheduler = torch.optim.lr_scheduler.MultiStepLR(self.optimizer, milestones=[10, 35], gamma=0.5)
-        self.scheduler_down = StepwiseLR_GRL(self.optimizer, init_lr= args.lr, gamma= 10, decay_rate=args.lr_decayrate,max_iter=args.max_epoch)
+        self.scheduler_down = StepwiseLR_GRL(self.optimizer, init_lr= lr, gamma= 10, decay_rate=lr_decayrate,max_iter=max_iter)
         self.criterion = nn.CrossEntropyLoss()
         
         # initialize epoch dataFrame instead of loss and acc for train and test
@@ -273,7 +273,9 @@ def cross_subject(args, sub_ids, train_ids, val_ids, seq_alldata, alllabel):
         test_loader=None,
         batch_size = args.batch_size, 
         lr = args.lr,
-        weight_decay = args.weight_decay)
+        weight_decay = args.weight_decay,
+        lr_decayrate=args.lr_decayrate,
+        max_iter=args.max_epoch)
     model_val_acc = BaselineNet.train(args, val_ids)
     return model_val_acc
 

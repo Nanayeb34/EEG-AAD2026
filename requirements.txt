@@ -1,0 +1,14 @@
+numpy
+scipy
+pandas
+scikit-learn
+torch
+torchvision
+torchaudio
+mne
+pywavelets
+requests
+tqdm
+py7zr
+torchinfo
+matplotlib
