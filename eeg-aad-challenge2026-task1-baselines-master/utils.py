@@ -67,6 +67,6 @@ def load_model(path, subject_name, model_name = None):
         model_save_path = path + subject_name + ".pt"
     else:
         model_save_path = path + model_name + ".pt"
-    model = torch.load(model_save_path)
+    model = torch.load(model_save_path, weights_only=False)
     return model 
 
